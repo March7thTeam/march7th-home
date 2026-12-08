@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>March7thTeam · 把好奇心写成工具｜开源项目与托管的星铁、原神玩家工具</title>
+<meta name="description" content="March7thTeam 是一支独立开发小队，做了 AI API 换乘枢纽、雾港档案、Design Atlas、mc-bot、Boardroom 等开源项目；也托管跃迁模拟、祈愿模拟、星穹短信、绝区零绳网等社区作者开源的玩家工具，目录里注明原作者。">
+<link rel="canonical" href="https://march7th.cn/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=@@V_CSS@@">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://march7th.cn/">
+<meta property="og:site_name" content="March7thTeam">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="March7thTeam · 把好奇心写成工具，把想象力做成交互">
+<meta property="og:description" content="一支独立开发小队：做 Web 应用、开发者工具和 Minecraft 自动化，也托管一些社区作者开源的星穹铁道、原神、绝区零玩家工具。">
+<meta property="og:image" content="https://march7th.cn/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="冻在冰块里的日期 03.07，旁边写着：把好奇心写成工具，把想象力做成交互。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="March7thTeam · 把好奇心写成工具，把想象力做成交互">
+<meta name="twitter:description" content="一支独立开发小队：做 Web 应用、开发者工具和 Minecraft 自动化，也托管一些社区作者开源的星穹铁道、原神、绝区零玩家工具。">
+<meta name="twitter:image" content="https://march7th.cn/og.jpg">
+<script>@@THEME_SCRIPT@@</script>
+<script type="application/ld+json">@@JSONLD@@</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="m7-sky" x2="1" y2="1"><stop stop-color="#dc86ad"/><stop offset="1" stop-color="#70b9f1"/></linearGradient></defs></svg>
+
+<header class="topbar" data-topbar>
+  <div class="frame topbar__in">
+    <a class="brand" href="/" aria-label="March7thTeam 首页">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="url(#m7-sky)"/><path d="M18 19h28v7L32 49h-9l14-23H18z" fill="#fff"/><path d="m48 8 1.5 4.5L54 14l-4.5 1.5L48 20l-1.5-4.5L42 14l4.5-1.5z" fill="#fff"/></svg>
+      <span class="brand__name">March7thTeam</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#works"><span class="nav__no" aria-hidden="true">01</span>作品</a>
+      <a href="#directory"><span class="nav__no" aria-hidden="true">02</span>目录</a>
+      <a href="#people"><span class="nav__no" aria-hidden="true">03</span>成员</a>
+      <a href="#method"><span class="nav__no" aria-hidden="true">04</span>做法</a>
+    </nav>
+    <div class="topbar__tools">
+      <button class="search-btn" type="button" data-open-palette aria-label="搜索作品" aria-keyshortcuts="Meta+K Control+K">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+        <span class="search-btn__text">搜索作品</span>
+        <kbd data-kbd-mod>⌘K</kbd>
+      </button>
+      <a class="icon-btn" href="https://github.com/March7thTeam" target="_blank" rel="noopener" aria-label="March7thTeam 的 GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换浅色或深色外观">
+        <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5"/></svg>
+        <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a6.8 6.8 0 1 0 8.8 8.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title" data-ice-zone>
+  <div class="frame hero__in">
+    <p class="hero__meta" data-rise style="--i:0"><span class="mono">March7thTeam</span><span class="hero__rule" aria-hidden="true"></span><span>独立开发小队 · 自 2022</span></p>
+
+    <div class="hero__stage">
+      <h1 id="hero-title" class="hero__title" data-hero-title data-rise style="--i:1"><span class="ln"><span class="ck">把好奇心</span><span class="ck">写成工具，</span></span><span class="ln"><span class="ck">把想象力</span><span class="ck">做成交互。</span></span></h1>
+      <div class="ice" data-ice>
+        <div class="ice__poster" aria-hidden="true">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/ice-poster-dark.avif" type="image/avif">
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/ice-poster-dark.webp" type="image/webp">
+            <source srcset="/assets/img/ice-poster-light.avif" type="image/avif">
+            <img src="/assets/img/ice-poster-light.webp" alt="" width="720" height="720" decoding="async" fetchpriority="high">
+          </picture>
+        </div>
+        <canvas class="ice__canvas" aria-hidden="true"></canvas>
+        <span class="ice__hit" data-ice-hit aria-hidden="true"></span>
+        <p class="ice__tag" aria-hidden="true"><span class="mono">Fig. 01</span><span class="ice__hint">冻在冰里的 03.07 · 拖动看看</span></p>
+        <button class="ice__tilt" type="button" data-ice-tilt hidden aria-pressed="false" title="让冰块随手机倾斜转动；方向数据只在本机使用，不会上传"><span class="mono" aria-hidden="true">Fig. 01</span><i aria-hidden="true"></i><span data-ice-tilt-text>倾斜手机看看</span></button>
+      </div>
+    </div>
+
+    <div class="hero__foot" data-rise style="--i:2">
+      <p class="hero__lead">March7thTeam 是一支独立开发小队。我们做 Web 应用、开发者工具和 Minecraft 自动化，也托管一些社区作者开源的游戏小工具。每个想法都好好保存，做成能用、能玩、也值得回看的作品。</p>
+      <div class="hero__cta">
+        <a class="btn btn--solid" href="#works">看看作品<span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--line" href="https://github.com/March7thTeam" target="_blank" rel="noopener">GitHub<span class="btn__arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <div class="hero__base" data-rise style="--i:3">
+      <dl class="hero__stats">
+        <div><dt>原创作品</dt><dd>@@COUNT_OWN@@</dd></div>
+        <div><dt>开源项目</dt><dd>@@COUNT_OSS@@</dd></div>
+        <div><dt>成立</dt><dd>2022</dd></div>
+      </dl>
+      <p class="hero__scroll" aria-hidden="true"><span class="mono">Scroll</span><i></i></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--works" id="works" aria-labelledby="works-title">
+  <div class="frame">
+    <header class="head" data-reveal>
+      <p class="head__no"><span class="mono">01</span>精选作品</p>
+      <h2 id="works-title" class="head__title">记忆碎片</h2>
+      <p class="head__sub">每个项目，都是冻住的一个好瞬间。画框角落里的橙色日期，是它被冻住的那一天。</p>
+    </header>
+
+    <div class="shows">
+      <article class="show" data-reveal>
+        <a class="show__frame" href="https://api.march7th.cn/" target="_blank" rel="noopener" tabindex="-1">
+          <picture><source srcset="/assets/img/works/api-tall.avif" type="image/avif"><img src="/assets/img/works/api-tall.jpg" alt="AI API 换乘枢纽首页：一个地址，换乘每一条模型线路" width="960" height="1600" loading="lazy" decoding="async" data-pan></picture>
+          <span class="stamp" role="img" aria-label="创建于 2026 年 7 月 12 日"><!--@STAMP '26 07 12--></span>
+        </a>
+        <div class="show__meta">
+          <p class="show__no" aria-hidden="true">01</p>
+          <p class="show__kicker mono">平台服务</p>
+          <h3 class="show__title"><a href="https://api.march7th.cn/" target="_blank" rel="noopener">AI API 换乘枢纽</a></h3>
+          <p class="show__desc">一个地址，换乘每一条模型线路。OpenAI 兼容接口，注册即领密钥，按积分结算，每次调用都有记录可查。</p>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLite</li></ul>
+          <p class="show__links"><a class="link" href="https://api.march7th.cn/" target="_blank" rel="noopener">打开 api.march7th.cn<span aria-hidden="true"> ↗</span></a><a class="link link--quiet" href="https://github.com/March7thTeam/march7th-api" target="_blank" rel="noopener">源码<span aria-hidden="true"> ↗</span></a></p>
+        </div>
+      </article>
+
+      <article class="show show--flip" data-reveal>
+        <a class="show__frame show__frame--photo" href="https://fog-harbor-archive.luomo.moe/" target="_blank" rel="noopener" tabindex="-1">
+          <picture><source srcset="/assets/img/works/fog.avif" type="image/avif"><img src="/assets/img/works/fog.jpg" alt="雾港档案：雨夜的港口，窗边桌上摊着调查资料" width="1120" height="630" loading="lazy" decoding="async" data-zoom></picture>
+          <span class="stamp" role="img" aria-label="创建于 2026 年 7 月 14 日"><!--@STAMP '26 07 14--></span>
+        </a>
+        <div class="show__meta">
+          <p class="show__no" aria-hidden="true">02</p>
+          <p class="show__kicker mono">网页游戏</p>
+          <h3 class="show__title"><a href="https://fog-harbor-archive.luomo.moe/" target="_blank" rel="noopener">雾港档案</a></h3>
+          <p class="show__desc">在封存的港口调查室里校准时间、修复录音、拼合照片，再用独立证据和反方材料，重建一桩失踪案。</p>
+          <ul class="tags"><li>Next.js</li><li>React</li><li>解谜</li></ul>
+          <p class="show__links"><a class="link" href="https://fog-harbor-archive.luomo.moe/" target="_blank" rel="noopener">进入调查室<span aria-hidden="true"> ↗</span></a><a class="link link--quiet" href="https://github.com/March7thTeam/fog-harbor-archive" target="_blank" rel="noopener">源码<span aria-hidden="true"> ↗</span></a></p>
+        </div>
+      </article>
+
+      <article class="show" data-reveal>
+        <a class="show__frame" href="https://design-atlas.march7th.cn/" target="_blank" rel="noopener" tabindex="-1">
+          <picture><source srcset="/assets/img/works/atlas-tall.avif" type="image/avif"><img src="/assets/img/works/atlas-tall.jpg" alt="Design Atlas 工作台：好网站，值得拆开看" width="960" height="1600" loading="lazy" decoding="async" data-pan></picture>
+          <span class="stamp" role="img" aria-label="创建于 2026 年 10 月 22 日"><!--@STAMP '26 10 22--></span>
+        </a>
+        <div class="show__meta">
+          <p class="show__no" aria-hidden="true">03</p>
+          <p class="show__kicker mono">设计工具</p>
+          <h3 class="show__title"><a href="https://design-atlas.march7th.cn/" target="_blank" rel="noopener">Design Atlas</a></h3>
+          <p class="show__desc">浏览器里的前端设计工作台：80 个网站案例，实时编辑预览，拼好页面后把源码带走。不要账号，也不依赖外部 CDN。</p>
+          <ul class="tags"><li>JavaScript</li><li>无后端</li></ul>
+          <p class="show__links"><a class="link" href="https://design-atlas.march7th.cn/" target="_blank" rel="noopener">打开工作台<span aria-hidden="true"> ↗</span></a><a class="link link--quiet" href="https://github.com/March7thTeam/design-atlas" target="_blank" rel="noopener">源码<span aria-hidden="true"> ↗</span></a></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="slices">
+      <p class="slices__label"><span class="mono">04 — 07</span>还有这些，也在好好运转</p>
+
+      <article class="slice" data-reveal>
+        <a class="slice__frame" href="https://paste.march7th.cn/" target="_blank" rel="noopener" tabindex="-1">
+          <picture><source srcset="/assets/img/works/paste-tall.avif" type="image/avif"><img src="/assets/img/works/paste-tall.jpg" alt="March7th Paste 首页：写下，整理，分享好想法" width="960" height="1600" loading="lazy" decoding="async" data-pan></picture>
+          <span class="stamp" role="img" aria-label="创建于 2025 年 4 月 5 日"><!--@STAMP '25 04 05--></span>
+        </a>
+        <p class="slice__kicker"><span class="mono">04</span>平台服务</p>
+        <h3 class="slice__title"><a href="https://paste.march7th.cn/" target="_blank" rel="noopener">March7th Paste</a></h3>
+        <p class="slice__desc">把代码、Markdown、公式和短笺变成一个可以分享的链接。实时预览、本机草稿、访问密码与阅后即焚。</p>
+        <p class="slice__foot"><span class="tags-inline">Next.js · PostgreSQL</span><a class="link link--quiet" href="https://github.com/March7thTeam/CloudPaste/tree/main/march7th-paste" target="_blank" rel="noopener">源码<span aria-hidden="true"> ↗</span></a></p>
+      </article>
+
+      <article class="slice" data-reveal>
+        <div class="slice__frame art art-ledger" aria-hidden="true">
+          <div class="ledger">
+            <p class="ledger__head"><span>CARD #0142</span><span>修复登录跳转</span></p>
+            <ol class="ledger__rows">
+              <li><span class="who">agent·a</span><span class="what">询价</span><span class="t">10:02</span></li>
+              <li><span class="who">agent·a</span><span class="what">提案 v2</span><span class="t">10:09</span></li>
+              <li><span class="who">人类</span><span class="what ok">承诺</span><span class="t">10:12</span></li>
+              <li><span class="who">CI #318</span><span class="what ok">交付证据</span><span class="t">10:31</span></li>
+              <li class="is-last"><span class="who">人类</span><span class="what ok">验收</span><span class="t">10:40</span></li>
+            </ol>
+            <p class="ledger__hash">sha256 9f3c…e1a4 → 52b0…77cd</p>
+          </div>
+          <span class="stamp" role="img" aria-label="创建于 2026 年 11 月 5 日"><!--@STAMP '26 11 05--></span>
+        </div>
+        <p class="slice__kicker"><span class="mono">05</span>Agent 协作</p>
+        <h3 class="slice__title"><a href="https://github.com/March7thTeam/boardroom#readme" target="_blank" rel="noopener">Boardroom</a></h3>
+        <p class="slice__desc">不执行任务的协商与证据账本。Agent 询价、提案、承诺、交付证据；人类观察、干预、验收，真实执行留在外部 CI。</p>
+        <p class="slice__foot"><span class="tags-inline">TypeScript · Workers · SSE</span></p>
+      </article>
+
+      <article class="slice" data-reveal>
+        <div class="slice__frame art art-chat" aria-hidden="true">
+          <div class="chat">
+            <p><span class="p">&lt;你&gt;</span> bot mine stone 4</p>
+            <p class="bot"><span class="p">[bot]</span> 收到，去挖 4 块石头。</p>
+            <p><span class="p">&lt;你&gt;</span> bot craft stone_pickaxe 1</p>
+            <p class="bot"><span class="p">[bot]</span> 石镐做好了。</p>
+            <p><span class="p">&lt;你&gt;</span> bot goal 收集一些木头</p>
+            <p class="bot"><span class="p">[bot]</span> 规划了 3 步，开始执行。</p>
+          </div>
+          <ul class="chat__servers"><li>原版</li><li>Paper</li><li>Fabric</li><li>Forge</li><li>NeoForge</li><li class="pass">12/12</li></ul>
+          <span class="stamp" role="img" aria-label="创建于 2026 年 11 月 2 日"><!--@STAMP '26 11 02--></span>
+        </div>
+        <p class="slice__kicker"><span class="mono">06</span>Minecraft</p>
+        <h3 class="slice__title"><a href="https://github.com/March7thTeam/mc-bot#readme" target="_blank" rel="noopener">mc-bot</a></h3>
+        <p class="slice__desc">合作生存机器人。原版到 NeoForge 都能进服；AI 后端可选 DeepSeek、OpenAI 兼容接口或 Claude，也能交给外部 Agent 通过 MCP 驱动。</p>
+        <p class="slice__foot"><span class="tags-inline">Node.js · Mineflayer · MCP</span></p>
+      </article>
+
+      <article class="slice" data-reveal>
+        <div class="slice__frame art art-proxy" aria-hidden="true">
+          <ol class="reqs">
+            <li><span class="m">GET</span><span class="u">/https/github.com/…/v1.0/app.zip</span><span class="s ok">200</span></li>
+            <li><span class="m">GET</span><span class="u">/https/github.com/…/v1.0/app.zip</span><span class="s ok">206</span><span class="n">Range 续传</span></li>
+            <li><span class="m">GET</span><span class="u">/https/10.0.0.1/admin</span><span class="s no">403</span><span class="n">内网目标</span></li>
+            <li><span class="m">GET</span><span class="u">/https/unknown.example/a.bin</span><span class="s no">403</span><span class="n">不在白名单</span></li>
+          </ol>
+          <span class="stamp" role="img" aria-label="创建于 2026 年 7 月 12 日"><!--@STAMP '26 07 12--></span>
+        </div>
+        <p class="slice__kicker"><span class="mono">07</span>基础设施</p>
+        <h3 class="slice__title"><a href="https://github.com/March7thTeam/file-download-proxy#readme" target="_blank" rel="noopener">白名单下载代理</a></h3>
+        <p class="slice__desc">只放行白名单域名的流式下载代理。支持 Range 断点续传，DNS 解析后拒绝内网目标：默认收紧，再逐步放开。</p>
+        <p class="slice__foot"><span class="tags-inline">Python · FastAPI · httpx</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--dir" id="directory" aria-labelledby="directory-title">
+  <div class="frame">
+    <header class="head head--count" data-reveal>
+      <p class="head__no"><span class="mono">02</span>站点目录</p>
+      <h2 id="directory-title" class="head__title"><span class="nw">全部入口，</span><span class="nw">一站收好</span></h2>
+      <p class="head__sub">@@COUNT_PRODUCTS@@ 个入口，分成 @@COUNT_CATS@@ 类。其中 @@COUNT_OWN@@ 个是我们自己做的；标<span class="nw">「托管」</span>的 @@COUNT_HOSTED@@ 个来自社区作者的开源项目，我们只负责部署和维护，著作权归原作者，出处见目录末尾。</p>
+      <p class="head__big" aria-hidden="true">@@COUNT_PRODUCTS@@</p>
+    </header>
+
+    <div class="dir-bar" data-dir-bar>
+      <div class="chips" role="toolbar" aria-label="按分类筛选">
+        @@CHIPS@@
+      </div>
+      <label class="filter">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+        <span class="sr">筛选目录</span>
+        <input type="search" placeholder="筛选，例如：抽卡" autocomplete="off" spellcheck="false" data-dir-filter>
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+    </div>
+
+    <div class="dir" data-dir>
+      @@DIRECTORY@@
+      <p class="dir__empty" data-dir-empty hidden>没有找到相关入口。换个关键词，或者按 <kbd>⌘K</kbd> 全局搜索。</p>
+    </div>
+    @@CREDITS@@
+    <p class="sr" aria-live="polite" data-dir-status></p>
+  </div>
+</section>
+
+<section class="sec sec--people" id="people" aria-labelledby="people-title">
+  <div class="frame">
+    <header class="head" data-reveal>
+      <p class="head__no"><span class="mono">03</span>成员</p>
+      <h2 id="people-title" class="head__title"><span class="nw">两个人，</span><span class="nw">和几位朋友</span></h2>
+      <p class="head__sub">March7thTeam 的日常由两个人撑着，也常有朋友和几个勤快的 Agent 来帮忙。</p>
+    </header>
+
+    <div class="people">
+      <article class="person" data-reveal>
+        <div class="person__photo">
+          <picture><source srcset="/assets/img/people/luomo.avif" type="image/avif"><img src="/assets/img/people/luomo.jpg" alt="洛墨的头像" width="400" height="400" loading="lazy" decoding="async"></picture>
+          <span class="stamp" role="img" aria-label="2022 年 5 月 17 日"><!--@STAMP '22 05 17--></span>
+        </div>
+        <div class="person__body">
+          <p class="person__role mono">发起人 · 维护者</p>
+          <h3 class="person__name">洛墨<span lang="en">Luomo</span></h3>
+          <blockquote class="person__quote">循此苦旅，直抵群星。</blockquote>
+          <p class="person__bio">March7thTeam 的发起人，维护着这里的大部分站点和服务器。在博客里写 AI 智能体、开发实践和运维笔记。</p>
+          <p class="person__works"><span class="mono">在做</span>换乘枢纽 · 雾港档案 · Design Atlas · mc-bot</p>
+          <ul class="person__links">
+            <li><a href="https://blog.luomo.moe/" target="_blank" rel="noopener">博客<span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://luomo.moe/" target="_blank" rel="noopener">主页<span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://status.luomo.moe/" target="_blank" rel="noopener">此刻<span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/luomo66ccff" target="_blank" rel="noopener">GitHub<span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="person" data-reveal>
+        <div class="person__photo">
+          <picture><source srcset="/assets/img/people/yang.avif" type="image/avif"><img src="/assets/img/people/yang.jpg" alt="阳的头像" width="400" height="400" loading="lazy" decoding="async"></picture>
+          <span class="stamp" role="img" aria-label="2021 年 12 月 22 日"><!--@STAMP '21 12 22--></span>
+        </div>
+        <div class="person__body">
+          <p class="person__role mono">成员 · Agent 治理</p>
+          <h3 class="person__name">阳<span lang="en">Yang-qwq</span></h3>
+          <blockquote class="person__quote">哪怕命运已定格成书，空白的那一页，也等你落笔。</blockquote>
+          <p class="person__bio">Boardroom 的作者，和洛墨一起运营三月第七站社区。喜欢 Minecraft、osu! 和各种游戏。</p>
+          <p class="person__works"><span class="mono">在做</span>Boardroom · 三月第七站</p>
+          <ul class="person__links">
+            <li><a href="https://yang-qwq.dev/" target="_blank" rel="noopener">小站<span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/March7thTeam/boardroom" target="_blank" rel="noopener">Boardroom<span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://misskey.march7th.cn/" target="_blank" rel="noopener">三月第七站<span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--method" id="method" aria-labelledby="method-title">
+  <div class="frame">
+    <header class="head" data-reveal>
+      <p class="head__no"><span class="mono">04</span>做法</p>
+      <h2 id="method-title" class="head__title">四箭定格</h2>
+      <p class="head__sub">人和 Agent 一起干活：Agent 写提案、写实现、交证据，人来定方向、做审查、拍板上线。每一支箭，都要能在仓库里找到落点。</p>
+    </header>
+
+    <ol class="steps" data-reveal data-steps>
+      <li class="step"><span class="step__no" aria-hidden="true">01</span><h3 class="step__title">拉弓</h3><p>先想清楚为谁而做，再定下它的样子。</p></li>
+      <li class="step"><span class="step__no" aria-hidden="true">02</span><h3 class="step__title">瞄准</h3><p>原型落在真实页面上，看得见才算数。</p></li>
+      <li class="step"><span class="step__no" aria-hidden="true">03</span><h3 class="step__title">放箭</h3><p>实现与回归测试，每一步都能回退。</p></li>
+      <li class="step"><span class="step__no" aria-hidden="true">04</span><h3 class="step__title">定格</h3><p>独立审查、留存证据，确认之后再上线。</p></li>
+      <li class="steps__arrow" aria-hidden="true"><span></span></li>
+    </ol>
+
+    <div class="rules" data-reveal>
+      <div class="rule"><h3>能打开、能用，才算数</h3><p>每个项目都有线上入口，或者能照着 README 在本地跑起来。</p></div>
+      <div class="rule"><h3>默认收紧，再逐步放开</h3><p>下载代理只放行白名单，DNS 解析后拒绝内网目标；API 网关只开放登记过的 <code>/v1</code> 接口。</p></div>
+      <div class="rule"><h3>结论要有证据</h3><p>mc-bot 用同一套 12 项检查，在多种服务器和版本上逐一实测；雾港档案每次升级都附检查记录与依赖审计。</p></div>
+      <div class="rule"><h3>改动可回退，旧数据不丢</h3><p>存档、报告和截图按版本递增保留，升级不覆盖原始记录。</p></div>
+    </div>
+  </div>
+
+  <div class="quiver" data-reveal>
+    <p class="sr">常用技术：Python、FastAPI、Next.js、React、TypeScript、Node.js、Mineflayer、PostgreSQL、Docker、Vercel、Cloudflare、MCP。</p>
+    <div class="quiver__track" aria-hidden="true">
+      <span>Python</span><i></i><span>FastAPI</span><i></i><span>Next.js</span><i></i><span>React</span><i></i><span>TypeScript</span><i></i><span>Node.js</span><i></i><span>Mineflayer</span><i></i><span>PostgreSQL</span><i></i><span>Docker</span><i></i><span>Vercel</span><i></i><span>Cloudflare</span><i></i><span>MCP</span><i></i>
+      <span>Python</span><i></i><span>FastAPI</span><i></i><span>Next.js</span><i></i><span>React</span><i></i><span>TypeScript</span><i></i><span>Node.js</span><i></i><span>Mineflayer</span><i></i><span>PostgreSQL</span><i></i><span>Docker</span><i></i><span>Vercel</span><i></i><span>Cloudflare</span><i></i><span>MCP</span><i></i>
+    </div>
+  </div>
+</section>
+
+<section class="join" aria-labelledby="join-title">
+  <div class="frame join__in" data-reveal>
+    <span class="vf vf--tl" aria-hidden="true"></span><span class="vf vf--tr" aria-hidden="true"></span><span class="vf vf--bl" aria-hidden="true"></span><span class="vf vf--br" aria-hidden="true"></span>
+    <div class="join__seg" aria-hidden="true"><span class="join__ghost"><!--@STAMP 88.88--></span><span class="join__lit"><!--@STAMP 03.07--></span></div>
+    <p class="head__no"><span class="mono">05</span>一起入镜</p>
+    <h2 id="join-title" class="join__title"><span class="nw">有想法，</span><span class="nw">就来合个影。</span></h2>
+    <p class="join__text">遇到问题、有新点子，或者想一起写点什么，都欢迎来找我们。中文与 English 均可；请别公开密钥、个人信息或没脱敏的日志。</p>
+    <div class="join__actions">
+      <a class="btn btn--solid" href="https://github.com/March7thTeam" target="_blank" rel="noopener">在 GitHub 参与<span class="btn__arrow" aria-hidden="true">↗</span></a>
+      <a class="btn btn--line" href="https://misskey.march7th.cn/" target="_blank" rel="noopener">来三月第七站聊聊<span class="btn__arrow" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="join__links"><a href="https://github.com/March7thTeam/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">贡献指南</a><a href="https://github.com/March7thTeam/.github/blob/main/SECURITY.md" target="_blank" rel="noopener">安全报告</a></p>
+    <p class="join__note"><span class="mono">03.07</span>三月七在一块冰里醒来，用那天的日期给自己取了名字；我们借来这个名字，把每个想法好好存下来。</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="frame">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="回到顶部">
+          <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="url(#m7-sky)"/><path d="M18 19h28v7L32 49h-9l14-23H18z" fill="#fff"/><path d="m48 8 1.5 4.5L54 14l-4.5 1.5L48 20l-1.5-4.5L42 14l4.5-1.5z" fill="#fff"/></svg>
+          <span class="brand__name">March7thTeam</span>
+        </a>
+        <p>把好奇心写成工具，把想象力做成交互。</p>
+      </div>
+      <nav class="footer__col" aria-label="作品">
+        <p class="mono">作品</p>
+        <a href="#works">精选作品</a>
+        <a href="#directory">站点目录</a>
+        <a href="https://api.march7th.cn/" target="_blank" rel="noopener">AI API 换乘枢纽</a>
+        <a href="https://paste.march7th.cn/" target="_blank" rel="noopener">March7th Paste</a>
+      </nav>
+      <nav class="footer__col" aria-label="成员">
+        <p class="mono">成员</p>
+        <a href="https://blog.luomo.moe/" target="_blank" rel="noopener">洛墨的博客</a>
+        <a href="https://yang-qwq.dev/" target="_blank" rel="noopener">阳的小站</a>
+        <a href="https://luomo.moe/" target="_blank" rel="noopener">洛墨站主页</a>
+        <a href="https://status.luomo.moe/" target="_blank" rel="noopener">Luomo Now</a>
+      </nav>
+      <nav class="footer__col" aria-label="参与">
+        <p class="mono">参与</p>
+        <a href="https://github.com/March7thTeam" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://misskey.march7th.cn/" target="_blank" rel="noopener">三月第七站</a>
+        <a href="https://github.com/March7thTeam/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">贡献指南</a>
+        <a href="https://github.com/March7thTeam/.github/blob/main/SECURITY.md" target="_blank" rel="noopener">安全报告</a>
+      </nav>
+    </div>
+
+    <div class="footer__shutter">
+      <p>咔嚓——这一刻，存进相册。</p>
+      <span class="stamp stamp--inline" role="img" data-today aria-label="今天"><!--@STAMP @@TODAY_STAMP@@--></span>
+    </div>
+  </div>
+
+  <div class="footer__mark" aria-hidden="true" data-reveal>
+    <svg viewBox="0 0 1200 132" focusable="false"><text x="0" y="122" textLength="1200" lengthAdjust="spacingAndGlyphs" fill="currentColor">MARCH7THTEAM</text></svg>
+  </div>
+
+  <div class="frame footer__legal">
+    <p>© 2022–@@YEAR@@ March7thTeam。我们是独立的开发小队，与米哈游（HoYoverse）无隶属关系。目录里标「托管」的项目著作权归原作者；玩家工具为非官方作品，游戏名称及相关商标归其权利人所有。</p>
+    <p class="beian">@@ICP@@</p>
+  </div>
+</footer>
+
+<dialog class="palette" data-palette aria-label="搜索作品">
+  <div class="palette__box">
+    <div class="palette__head">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+      <input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="搜索作品、工具或成员…" autocomplete="off" spellcheck="false" data-palette-input>
+      <button type="button" class="palette__esc" data-palette-close aria-label="关闭搜索"><kbd>Esc</kbd></button>
+    </div>
+    <ul class="palette__list" id="palette-list" role="listbox" aria-label="搜索结果" data-palette-list></ul>
+    <p class="palette__foot mono"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></p>
+  </div>
+</dialog>
+
+<script type="application/json" id="search-index">@@SEARCH_INDEX@@</script>
+<script type="module" src="/assets/js/app.js?v=@@V_APP@@"></script>
+</body>
+</html>

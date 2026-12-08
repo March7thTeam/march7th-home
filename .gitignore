@@ -1,0 +1,12 @@
+# 构建产物与验收截图（可随时重新生成）
+dist/
+shots-raw/
+# 本机状态
+.ai/
+.vercel/
+.env*
+.DS_Store
+node_modules/
+# 多模型协作的任务记录（含本机路径和模型日志）与仅本地的文档
+docs/ai/
+*.local.md
