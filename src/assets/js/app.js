@@ -1,4 +1,4 @@
-// March7thTeam 首页交互：主题、顶栏、进场、长截图平移、目录筛选、⌘K 搜索、今日日期戳，以及按需加载冰块。
+// March7thTeam 首页交互（v3 冲印小样）：主题、顶栏与单激活 Scrollspy、移动端菜单、暗房显影、目录筛选、⌘K 搜索、今日日期戳与冰块懒加载。
 import { stampSVG, cameraDate } from './segments.js';
 
 const root = document.documentElement;
@@ -25,17 +25,90 @@ darkQuery.addEventListener?.('change', () => { if (!root.dataset.theme) announce
 const isApple = /Mac|iPhone|iPad|iPod/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent);
 if (!isApple) $$('[data-kbd-mod]').forEach((k) => { k.textContent = 'Ctrl K'; });
 
-/* ---------- 顶栏：滚动后加底色 ---------- */
+/* ---------- 顶栏状态 & 单激活 Scrollspy（首屏无误高亮） ---------- */
 const topbar = $('[data-topbar]');
-let ticking = false;
-const syncTopbar = () => {
-  ticking = false;
-  topbar?.toggleAttribute('data-scrolled', window.scrollY > 8);
-};
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(syncTopbar); } }, { passive: true });
-syncTopbar();
+const joinSec = $('.join');
+const navLinks = $$('.nav a, .drawer__nav a');
+const spyIds = [...new Set($$('.nav a').map((a) => a.getAttribute('href').slice(1)))];
+const spySections = spyIds.map((id) => document.getElementById(id)).filter(Boolean);
+let activeId = '';
 
-/* ---------- 进场：同一批进入视口的元素依次出现 ---------- */
+const setActiveNav = (id) => {
+  if (id === activeId) return;
+  activeId = id;
+  for (const a of navLinks) {
+    if (id && a.getAttribute('href') === `#${id}`) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  }
+};
+
+let scrollQueued = false;
+const syncScroll = () => {
+  scrollQueued = false;
+  const y = window.scrollY;
+  const topbarH = topbar?.offsetHeight || 64;
+  topbar?.toggleAttribute('data-scrolled', y > 8);
+  // 进入 05 暗房区时顶栏无缝切入暗房墨底，避免浅色底在暗房上方发灰
+  if (joinSec && topbar) {
+    const jr = joinSec.getBoundingClientRect();
+    topbar.toggleAttribute('data-topbar-dark', jr.top <= topbarH * 0.5 && jr.bottom > topbarH * 0.5);
+  }
+  if (!spySections.length) return;
+  const firstTop = spySections[0].getBoundingClientRect().top + y;
+  // 停留在首屏 Hero 时不激活任何导航项
+  if (y < firstTop - topbarH - 140) {
+    setActiveNav('');
+    return;
+  }
+  // 滚至页底时稳定指向最后一个区块
+  const docH = document.documentElement.scrollHeight;
+  if (y + window.innerHeight >= docH - 40) {
+    setActiveNav(spySections[spySections.length - 1].id);
+    return;
+  }
+  const line = topbarH + Math.min(260, window.innerHeight * 0.34);
+  let chosen = '';
+  for (const sec of spySections) {
+    if (sec.getBoundingClientRect().top <= line) chosen = sec.id;
+  }
+  setActiveNav(chosen);
+};
+const queueScroll = () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(syncScroll); } };
+addEventListener('scroll', queueScroll, { passive: true });
+addEventListener('resize', queueScroll, { passive: true });
+syncScroll();
+
+/* ---------- 移动端抽屉导航（≤900px） ---------- */
+const menuBtn = $('[data-menu-toggle]');
+const drawer = $('#mobile-nav');
+if (menuBtn && drawer) {
+  const closeDrawer = ({ restoreFocus = false } = {}) => {
+    if (drawer.hidden) return;
+    drawer.hidden = true;
+    menuBtn.setAttribute('aria-expanded', 'false');
+    topbar?.removeAttribute('data-menu-open');
+    if (restoreFocus) menuBtn.focus({ preventScroll: true });
+  };
+  const openDrawer = () => {
+    drawer.hidden = false;
+    menuBtn.setAttribute('aria-expanded', 'true');
+    topbar?.setAttribute('data-menu-open', '');
+  };
+  menuBtn.addEventListener('click', () => { if (drawer.hidden) openDrawer(); else closeDrawer(); });
+  $$('a', drawer).forEach((a) => a.addEventListener('click', () => closeDrawer()));
+  $('[data-drawer-search]', drawer)?.addEventListener('click', () => {
+    closeDrawer();
+    $('[data-open-palette]')?.click();
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer({ restoreFocus: true }); });
+  document.addEventListener('click', (e) => {
+    if (drawer.hidden) return;
+    if (!topbar?.contains(e.target) && !drawer.contains(e.target)) closeDrawer();
+  });
+  matchMedia('(min-width: 901px)').addEventListener?.('change', (e) => { if (e.matches) closeDrawer(); });
+}
+
+/* ---------- 暗房显影进场（单元素 500–600ms，错峰 ≤ 60ms，整组 ≤ 240ms） ---------- */
 const revealTargets = $$('[data-reveal]');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
@@ -43,61 +116,15 @@ if ('IntersectionObserver' in window) {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       const el = entry.target;
-      el.style.setProperty('--rd', `${Math.min(i, 5) * 80}ms`);
+      el.style.setProperty('--rd', `${Math.min(i, 4) * 55}ms`);
       el.classList.add('is-in');
       io.unobserve(el);
       i += 1;
     }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  }, { rootMargin: '0px 0px -4% 0px', threshold: 0.04 });
   revealTargets.forEach((el) => io.observe(el));
 } else {
   revealTargets.forEach((el) => el.classList.add('is-in'));
-}
-
-/* ---------- 导航高亮当前区块 ---------- */
-const navLinks = $$('.nav a');
-if (navLinks.length && 'IntersectionObserver' in window) {
-  const byId = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
-  const spy = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      navLinks.forEach((a) => a.removeAttribute('aria-current'));
-      byId.get(entry.target.id)?.setAttribute('aria-current', 'true');
-    }
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  byId.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
-}
-
-/* ---------- 长截图：画框随页面滚动时，截图在框里慢慢往下翻 ---------- */
-const pans = $$('img[data-pan]');
-if (pans.length && 'IntersectionObserver' in window && !reduceMotion.matches) {
-  const items = pans.map((img) => ({ img, frame: img.closest('.show__frame, .slice__frame') || img.parentElement, on: false, range: 0 }));
-  const measurePan = () => { for (const it of items) it.range = Math.max(0, it.img.offsetHeight - it.frame.clientHeight); };
-  let queued = false;
-  const runPan = () => {
-    queued = false;
-    const vh = window.innerHeight;
-    for (const it of items) {
-      if (!it.on) continue;
-      const r = it.frame.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-      const k = Math.min(1, Math.max(0, (p - 0.12) / 0.76));
-      it.img.style.setProperty('--y', `${(-it.range * k).toFixed(1)}px`);
-    }
-  };
-  const queuePan = () => { if (!queued) { queued = true; requestAnimationFrame(runPan); } };
-  const panIO = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const it = items.find((x) => x.frame === entry.target);
-      if (it) it.on = entry.isIntersecting;
-    }
-    queuePan();
-  }, { rootMargin: '120px 0px' });
-  items.forEach((it) => panIO.observe(it.frame));
-  addEventListener('scroll', queuePan, { passive: true });
-  addEventListener('resize', () => { measurePan(); queuePan(); });
-  pans.forEach((img) => { if (!img.complete) img.addEventListener('load', () => { measurePan(); queuePan(); }, { once: true }); });
-  measurePan();
 }
 
 /* ---------- 今天的日期戳（页脚「咔嚓」） ---------- */
@@ -172,9 +199,10 @@ try {
   }));
 } catch { INDEX = []; }
 
-/* ---------- 目录筛选 ---------- */
+/* ---------- 目录筛选 + 移动端芯片右缘渐隐提示 ---------- */
 const dir = $('[data-dir]');
 if (dir) {
+  const chipsWrap = $('.chips');
   const chips = $$('[data-chip]');
   const input = $('[data-dir-filter]');
   const empty = $('[data-dir-empty]');
@@ -190,6 +218,16 @@ if (dir) {
     desc: $('.dir-item__desc', li).textContent,
   }));
   let activeCat = 'all';
+
+  const syncChipsFade = () => {
+    if (!chipsWrap) return;
+    const maxScroll = chipsWrap.scrollWidth - chipsWrap.clientWidth;
+    chipsWrap.toggleAttribute('data-scroll-l', chipsWrap.scrollLeft > 4);
+    chipsWrap.toggleAttribute('data-scroll-r', maxScroll > 4 && chipsWrap.scrollLeft < maxScroll - 4);
+  };
+  chipsWrap?.addEventListener('scroll', syncChipsFade, { passive: true });
+  addEventListener('resize', syncChipsFade, { passive: true });
+  syncChipsFade();
 
   const apply = () => {
     const terms = norm(input?.value).split(' ').filter(Boolean);
@@ -332,8 +370,8 @@ if (palette && typeof palette.showModal === 'function') {
 /* ---------- 冰块：首屏渲染完再加载 ---------- */
 const iceEl = $('[data-ice]');
 if (iceEl) {
-  const boot = () => import('./ice.js').then((m) => m.mountIce(iceEl, { backdrop: $('#hero-title') })).catch(() => { /* 保留静态海报 */ });
+  const boot = () => import('./ice.js').then((m) => m.mountIce(iceEl)).catch(() => { /* 保留静态海报 */ });
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
-  if (document.readyState === 'complete') idle(boot, { timeout: 800 });
-  else addEventListener('load', () => idle(boot, { timeout: 800 }), { once: true });
+  if (document.readyState === 'complete') idle(boot, { timeout: 600 });
+  else addEventListener('load', () => idle(boot, { timeout: 600 }), { once: true });
 }

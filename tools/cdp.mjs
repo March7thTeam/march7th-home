@@ -7,6 +7,10 @@ import { dirname, join } from 'node:path';
 
 const CANDIDATES = [
   process.env.BROWSER_PATH,
+  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+  'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
   '/Applications/Chromium.app/Contents/MacOS/Chromium',
@@ -32,7 +36,7 @@ export async function launch({ headed = false, extraArgs = [] } = {}) {
     '--remote-debugging-port=0',
     `--user-data-dir=${profile}`,
     '--enable-gpu',
-    '--use-angle=metal',
+    process.platform === 'darwin' ? '--use-angle=metal' : '',
     '--enable-unsafe-webgpu',
     '--ignore-gpu-blocklist',
     '--hide-scrollbars',

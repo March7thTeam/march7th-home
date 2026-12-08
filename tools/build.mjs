@@ -66,7 +66,7 @@ const directory = CATEGORIES.map((c) => {
     runNo += 1;
     noOf.set(p.id, runNo);
     const hay = [p.name, p.desc, domainOf(p), p.kw || '', c.name, p.repo ? '开源' : '', originWords(p)].join(' ');
-    return `<li class="dir-item" data-search="${esc(hay)}"><a href="${esc(p.url)}" target="_blank" rel="noopener">` +
+    return `<li class="dir-item${isHosted(p) ? ' dir-item--hosted' : ''}" data-search="${esc(hay)}"><a href="${esc(p.url)}" target="_blank" rel="noopener">` +
       `<span class="dir-item__no" aria-hidden="true">${pad2(runNo)}</span>` +
       `<span class="dir-item__head"><span class="dir-item__name">${esc(p.name)}</span>${isHosted(p) ? `<span class="dir-item__by"><span class="dir-item__tag">托管</span>${esc(byline(p))}</span>` : ''}</span>` +
       `<span class="dir-item__desc">${esc(p.desc)}</span>` +
@@ -146,7 +146,7 @@ const jsonld = {
 };
 
 // ---------- 内联主题脚本（CSP 用哈希放行） ----------
-const THEME_SCRIPT = "(function(){var d=document.documentElement;try{var t=localStorage.getItem('m7-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}if('IntersectionObserver'in window&&'noModule'in document.createElement('script')){d.classList.add('js');window.__m7Failsafe=setTimeout(function(){d.classList.add('reveal-all')},4000)}})();";
+const THEME_SCRIPT = "(function(){var d=document.documentElement;try{var t=localStorage.getItem('m7-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}if('IntersectionObserver'in window&&'noModule'in document.createElement('script')){d.classList.add('js');window.__m7Failsafe=setTimeout(function(){d.classList.add('reveal-all')},1800)}})();";
 const themeHash = createHash('sha256').update(THEME_SCRIPT).digest('base64');
 
 // ---------- 资源：按内容哈希改名 ----------
@@ -159,7 +159,7 @@ const walk = (dir) => readdirSync(dir).flatMap((f) => {
 });
 // 复制除模板、数据和 CSS/JS 之外的文件
 for (const file of walk(SRC)) {
-  const rel = relative(SRC, file);
+  const rel = relative(SRC, file).replace(/\\/g, '/');
   if (rel === 'index.html' || rel === 'data.mjs' || /^assets\/(css|js)\//.test(rel) || /(^|\/)\.DS_Store$/.test(rel)) continue;
   const out = join(DIST, rel);
   mkdirSync(dirname(out), { recursive: true });
@@ -199,10 +199,12 @@ replaceOnce('@@CHIPS@@', chips);
 replaceOnce('@@DIRECTORY@@', directory);
 replaceOnce('@@CREDITS@@', credits);
 replaceOnce('@@COUNT_PRODUCTS@@', String(COUNT_PRODUCTS));
-replaceOnce('@@COUNT_OSS@@', String(COUNT_OSS));
 replaceOnce('@@COUNT_OWN@@', String(COUNT_OWN));
 replaceOnce('@@COUNT_HOSTED@@', String(COUNT_HOSTED));
 replaceOnce('@@COUNT_CATS@@', String(CATEGORIES.length));
+if (html.includes('@@COUNT_OSS@@')) html = html.split('@@COUNT_OSS@@').join(String(COUNT_OSS));
+if (html.includes('@@COUNT_OWN_PAD@@')) html = html.split('@@COUNT_OWN_PAD@@').join(pad2(COUNT_OWN));
+if (html.includes('@@COUNT_OSS_PAD@@')) html = html.split('@@COUNT_OSS_PAD@@').join(pad2(COUNT_OSS));
 replaceOnce('@@YEAR@@', String(now.getFullYear()));
 replaceOnce('@@TODAY_STAMP@@', cameraDate(today));
 replaceOnce('@@ICP@@', ICP.map((i) => `<a href="${esc(i.href)}" target="_blank" rel="noopener nofollow">${esc(i.text)}</a>`).join('<i aria-hidden="true"></i>'));

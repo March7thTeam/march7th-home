@@ -4,20 +4,20 @@
 export const SITE = {
   url: 'https://march7th.cn/',
   name: 'March7thTeam',
-  tagline: '把好奇心写成工具，把想象力做成交互。',
+  tagline: '把一瞬间，做成能用很久的东西。',
   founded: '2022-05-17',
   github: 'https://github.com/March7thTeam',
   community: 'https://misskey.march7th.cn/',
 };
 
-// 目录分类。color 只用于分类前的小色标。
+// 目录分类。color 统一明度与彩度（oklch 0.68 0.08），只变色相，不冲淡纸墨橙三色体系。
 export const CATEGORIES = [
-  { id: 'platform', name: '平台服务', note: '把想法连接起来。', color: '#5fa8e6' },
-  { id: 'oss', name: '开源项目', note: '源码都在 GitHub，欢迎来翻。', color: '#e687ad' },
-  { id: 'hsr', name: '崩坏：星穹铁道', note: '下一站，跃迁与灵感。', color: '#9a87ee' },
-  { id: 'gi', name: '原神', note: '计算、演奏，也留一点好运。', color: '#d39d36' },
-  { id: 'zzz', name: '绝区零', note: '接入新艾利都的另一面。', color: '#ec7f37' },
-  { id: 'daily', name: '实用工具', note: '让日常操作轻一点。', color: '#4fb894' },
+  { id: 'platform', name: '平台服务', note: '把想法连接起来。', color: 'oklch(0.68 0.08 240)' },
+  { id: 'oss', name: '开源项目', note: '源码都在 GitHub，欢迎来翻。', color: 'oklch(0.68 0.08 350)' },
+  { id: 'hsr', name: '崩坏：星穹铁道', note: '下一站，跃迁与灵感。', color: 'oklch(0.68 0.08 285)' },
+  { id: 'gi', name: '原神', note: '计算、演奏，也留一点好运。', color: 'oklch(0.68 0.08 82)' },
+  { id: 'zzz', name: '绝区零', note: '接入新艾利都的另一面。', color: 'oklch(0.68 0.08 42)' },
+  { id: 'daily', name: '实用工具', note: '让日常操作轻一点。', color: 'oklch(0.68 0.08 165)' },
 ];
 
 // repo：我们自己的开源仓库（有则显示「开源」标记）；domain：列表里展示的地址（缺省取 url 的域名）
@@ -68,14 +68,14 @@ export const PRODUCTS = [
   {
     id: 'mcbot', cat: 'oss', name: 'mc-bot',
     desc: 'Minecraft 合作生存机器人：原版、Paper、Fabric、Forge、NeoForge 都能进，AI 后端可插拔，支持工作流与 MCP。',
-    url: 'https://github.com/March7thTeam/mc-bot#readme', domain: 'github.com/March7thTeam/mc-bot',
+    url: 'https://github.com/March7thTeam/mc-bot#readme', domain: 'gh:March7thTeam/mc-bot',
     repo: 'https://github.com/March7thTeam/mc-bot',
     kw: 'minecraft 我的世界 mc 机器人 bot mineflayer ai mcp 生存',
   },
   {
     id: 'boardroom', cat: 'oss', name: 'Boardroom',
     desc: 'Agent 协商与证据账本：Agent 询价、提案、承诺、交付证据，人来观察、干预和验收。',
-    url: 'https://github.com/March7thTeam/boardroom#readme', domain: 'github.com/March7thTeam/boardroom',
+    url: 'https://github.com/March7thTeam/boardroom#readme', domain: 'gh:March7thTeam/boardroom',
     repo: 'https://github.com/March7thTeam/boardroom',
     kw: 'agent 智能体 看板 协商 治理 ai 账本 kanban',
   },
